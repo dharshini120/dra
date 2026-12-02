@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drawing Application</title>
+
+    <style>
+        body {
+            text-align: center;
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        canvas {
+            background-color: white;
+            border: 2px solid black;
+            margin-top: 20px;
+        }
+
+        select {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>JavaScript-Based Drawing Application</h2>
+
+    <label>Select Shape:</label>
+
+    <select id="shape">
+        <option value="line">Line</option>
+        <option value="rectangle">Rectangle</option>
+        <option value="circle">Circle</option>
+    </select>
+
+    <br><br>
+
+    <canvas id="myCanvas" width="600" height="400">
+    </canvas>
+
+    <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let startX, startY;
+
+        canvas.addEventListener("mousedown", function(e) {
+            startX = e.offsetX;
+            startY = e.offsetY;
+        });
+
+        canvas.addEventListener("mouseup", function(e) {
+            let endX = e.offsetX;
+            let endY = e.offsetY;
+
+            let selectedShape =
+                document.getElementById("shape").value;
+
+            ctx.beginPath();
+
+            if (selectedShape === "line") {
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+            }
+
+            else if (selectedShape === "rectangle") {
+                ctx.strokeRect(
+                    startX, startY,
+                    endX - startX,
+                    endY - startY
+                );
+            }
+
+            else if (selectedShape === "circle") {
+                let radius = Math.sqrt(
+                    Math.pow(endX - startX, 2) +
+                    Math.pow(endY - startY, 2)
+                );
+
+                ctx.arc(startX, startY, radius,
+                        0, 2 * Math.PI);
+
+                ctx.stroke();
+            }
+        });
+    </script>
+
+</body>
+</html>
